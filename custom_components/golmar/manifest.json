@@ -1,0 +1,12 @@
+{
+  "domain": "golmar",
+  "name": "Golmar Intercom",
+  "version": "0.1.0",
+  "documentation": "https://github.com/pablopr/homeassistant-golmar",
+  "issue_tracker": "https://github.com/pablopr/homeassistant-golmar/issues",
+  "codeowners": ["@pablopr"],
+  "config_flow": true,
+  "iot_class": "cloud_polling",
+  "integration_type": "device",
+  "requirements": []
+}

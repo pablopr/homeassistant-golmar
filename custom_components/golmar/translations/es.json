@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Portero Golmar",
+        "description": "Introduce tu cuenta de G2Call+ y la IP LAN del monitor interior.",
+        "data": {
+          "username": "Email de G2Call+",
+          "password": "Contraseña de G2Call+",
+          "monitor_ip": "IP LAN del monitor",
+          "cloud_host": "Host del cloud (avanzado)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Credenciales de G2Call+ no válidas.",
+      "cannot_connect": "No se pudo contactar con el cloud de Golmar. Comprueba la conexión a Internet y la IP del monitor.",
+      "unknown": "Error inesperado. Revisa los logs de Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Este monitor ya está configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Golmar — ajustes avanzados",
+        "data": {
+          "oac_cache_ttl_s": "Caché del código de autorización (segundos)",
+          "max_unlocks_per_hour": "Máximo de aperturas por hora",
+          "min_seconds_between_unlocks": "Segundos mínimos entre aperturas",
+          "request_timeout_s": "Timeout de las peticiones HTTP (segundos)",
+          "monitor_retry_delay_s": "Espera antes de reintentar si el monitor rechaza la conexión (segundos)"
+        }
+      }
+    }
+  }
+}

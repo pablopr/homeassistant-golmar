@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Golmar Intercom",
+        "description": "Sign in with your G2Call+ account and provide the LAN IP of the indoor monitor.",
+        "data": {
+          "username": "G2Call+ email",
+          "password": "G2Call+ password",
+          "monitor_ip": "Monitor LAN IP",
+          "cloud_host": "Cloud host (advanced)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid G2Call+ credentials.",
+      "cannot_connect": "Could not reach the Golmar cloud. Check internet and the monitor IP.",
+      "unknown": "Unexpected error. Check Home Assistant logs."
+    },
+    "abort": {
+      "already_configured": "This monitor is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Golmar — advanced settings",
+        "data": {
+          "oac_cache_ttl_s": "Auth code cache (seconds)",
+          "max_unlocks_per_hour": "Max unlocks per hour",
+          "min_seconds_between_unlocks": "Min seconds between unlocks",
+          "request_timeout_s": "HTTP request timeout (seconds)",
+          "monitor_retry_delay_s": "Monitor retry delay on refused connection (seconds)"
+        }
+      }
+    }
+  }
+}

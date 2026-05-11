@@ -1,0 +1,11 @@
+open_gate:
+  name: Open gate
+  description: Trigger a one-shot gate unlock on every configured Golmar monitor.
+  fields:
+    reason:
+      name: Reason
+      description: Optional free-text reason recorded in the log.
+      example: "amazon delivery"
+      default: "service"
+      selector:
+        text:
