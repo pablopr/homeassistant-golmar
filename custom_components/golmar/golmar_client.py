@@ -165,21 +165,34 @@ class GolmarClient:
 
     async def _fetch_oac_from_cloud(self) -> str:
         client_id = f"003-{_APP_ID}-{uuid.uuid4().hex[:16]}"
-        ctx = self._ssl_context()
+        # ssl.create_default_context() reads cert bundles from disk, which blocks.
+        # HA flags this in the event loop, so push it to a worker thread.
+        ctx = await asyncio.to_thread(self._ssl_context)
         base = f"https://{self._cloud_host}"
 
+        # Use a fresh aiohttp session per OAC fetch. Sharing HA's session leaks
+        # stale cookies and keep-alive connections to the Qualvision server,
+        # which makes the bootstrap /down POST hang until timeout.
+        outer_session = self._session
         try:
-            # Bootstrap cookie
-            await self._cloud_post(
-                f"{base}/auth/user;jus_duplex=down",
-                body=b"",
-                ssl=ctx,
-            )
-            sid = await self._login_and_get_session(base, client_id, ctx)
-            return await self._get_devicelist_oac(base, client_id, sid, ctx)
+            self._session = aiohttp.ClientSession()
+            try:
+                # Bootstrap cookie
+                await self._cloud_post(
+                    f"{base}/auth/user;jus_duplex=down",
+                    body=b"",
+                    ssl=ctx,
+                )
+                sid = await self._login_and_get_session(base, client_id, ctx)
+                return await self._get_devicelist_oac(base, client_id, sid, ctx)
+            finally:
+                await self._session.close()
+                self._session = outer_session
         except aiohttp.ClientConnectorError as e:
+            _LOGGER.exception("Golmar cloud unreachable")
             raise GolmarConnectionError(f"cloud unreachable: {e}") from e
         except asyncio.TimeoutError as e:
+            _LOGGER.exception("Golmar cloud request timed out")
             raise GolmarConnectionError("cloud request timed out") from e
 
     async def _cloud_post(
